@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voltix | Gaming Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b0b12;
+            color: #ffffff;
+        }
+
+        /* ===== NAVIGATION ===== */
+
+        header {
+            width: 100%;
+            background: rgba(11, 11, 18, 0.95);
+            border-bottom: 1px solid #29293d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1150px;
+            margin: auto;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #8b5cf6;
+        }
+
+        .logo span {
+            color: #22d3ee;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ddd;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #8b5cf6;
+        }
+
+        /* ===== HERO ===== */
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background:
+                radial-gradient(circle at top left, #25134b, transparent 40%),
+                radial-gradient(circle at bottom right, #073d4a, transparent 40%),
+                #0b0b12;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 80px);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #8b5cf6;
+        }
+
+        .hero p {
+            color: #b8b8c7;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #8b5cf6;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+        }
+
+        .btn:hover {
+            background: #7c3aed;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            margin-left: 10px;
+            background: transparent;
+            border: 1px solid #8b5cf6;
+        }
+
+        .btn-outline:hover {
+            background: #8b5cf6;
+        }
+
+        /* ===== GENERAL SECTION ===== */
+
+        section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 90px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #9999aa;
+        }
+
+        /* ===== FEATURES ===== */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            background: #14141f;
+            border: 1px solid #29293d;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-6px);
+            border-color: #8b5cf6;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #9999aa;
+            line-height: 1.6;
+        }
+
+        /* ===== PRODUCTS ===== */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            background: #14141f;
+            border: 1px solid #29293d;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-7px);
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.12);
+        }
+
+        .product-image {
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            background:
+                linear-gradient(135deg, #20123d, #102e35);
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #9999aa;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #22d3ee;
+            margin-bottom: 18px;
+        }
+
+        .buy-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            background: #8b5cf6;
+            padding: 11px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .buy-btn:hover {
+            background: #7c3aed;
+        }
+
+        /* ===== CATEGORIES ===== */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            padding: 35px 20px;
+            text-align: center;
+            background: #14141f;
+            border: 1px solid #29293d;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            border-color: #22d3ee;
+            transform: scale(1.03);
+        }
+
+        .category div {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .category h3 {
+            margin-bottom: 8px;
+        }
+
+        .category p {
+            color: #9999aa;
+        }
+
+        /* ===== ABOUT ===== */
+
+        .about-box {
+            background: #14141f;
+            border: 1px solid #29293d;
+            border-radius: 15px;
+            padding: 45px;
+            text-align: center;
+        }
+
+        .about-box h2 {
+            margin-bottom: 20px;
+            font-size: 35px;
+        }
+
+        .about-box p {
+            max-width: 750px;
+            margin: auto;
+            color: #aaaabb;
+            line-height: 1.8;
+        }
+
+        /* ===== CONTACT ===== */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #9999aa;
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            margin-top: 25px;
+            color: #ccc;
+            line-height: 2;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            border-top: 1px solid #29293d;
+            background: #08080d;
+            text-align: center;
+            padding: 30px 20px;
+            color: #777788;
+        }
+
+        footer strong {
+            color: #8b5cf6;
+        }
+
+        /* ===== MOBILE ===== */
+
+        @media (max-width: 800px) {
+
+            nav {
+                height: auto;
+                padding: 18px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li a {
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 580px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features,
+            .products,
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 220px;
+            }
+
+            .btn-outline {
+                margin-left: auto;
+            }
+
+            section {
+                padding: 65px 20px;
+            }
+
+            .about-box {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+
+    <header>
+        <nav>
+            <div class="logo">Volt<span>ix</span></div>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- ===== HERO ===== -->
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+
+                <h1>
+                    LEVEL UP WITH
+                    <span>VOLTIX</span>
+                </h1>
+
+                <p>
+                    Your digital gaming destination for games,
+                    accessories, and awesome gaming essentials.
+                    Discover your next favorite gear and power up
+                    your gaming experience.
+                </p>
+
+                <a href="#shop" class="btn">Explore Store</a>
+                <a href="#categories" class="btn btn-outline">View Categories</a>
+
+            </div>
+        </section>
+
+
+        <!-- ===== FEATURES ===== -->
+
+        <section>
+
+            <div class="section-title">
+                <h2>Why Voltix?</h2>
+                <p>Everything gamers need, all in one place.</p>
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Gaming Focused</h3>
+                    <p>
+                        Products and digital items made
+                        for gamers and gaming enthusiasts.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast & Simple</h3>
+                    <p>
+                        Browse our store quickly and find
+                        what you need without the hassle.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Trusted Store</h3>
+                    <p>
+                        A clean and simple shopping experience
+                        designed with gamers in mind.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== SHOP ===== -->
+
+        <section id="shop">
+
+            <div class="section-title">
+                <h2>Featured Products</h2>
+                <p>Check out some of our popular gaming essentials.</p>
+            </div>
+
+            <div class="products">
+
+                <div class="product">
+                    <div class="product-image">🎧</div>
+                    <div class="product-info">
+                        <h3>Pro Gaming Headset</h3>
+                        <p>
+                            Immersive sound and comfortable
+                            design for long gaming sessions.
+                        </p>
+                        <div class="price">₱1,299</div>
+                        <a href="#contact" class="buy-btn">Buy Now</a>
+                    </div>
+                </div>
+
+
+                <div class="product">
+                    <div class="product-image">⌨️</div>
+                    <div class="product-info">
+                        <h3>RGB Mechanical Keyboard</h3>
+                        <p>
+                            Responsive mechanical keys with
+                            a stylish RGB-inspired design.
+                        </p>
+                        <div class="price">₱1,899</div>
+                        <a href="#contact" class="buy-btn">Buy Now</a>
+                    </div>
+                </div>
+
+
+                <div class="product">
+                    <div class="product-image">🖱️</div>
+                    <div class="product-info">
+                        <h3>Gaming Mouse</h3>
+                        <p>
+                            Lightweight gaming mouse designed
+                            for fast and precise movements.
+                        </p>
+                        <div class="price">₱799</div>
+                        <a href="#contact" class="buy-btn">Buy Now</a>
+                    </div>
+                </div>
+
+
+                <div class="product">
+                    <div class="product-image">🎮</div>
+                    <div class="product-info">
+                        <h3>Wireless Controller</h3>
+                        <p>
+                            Enjoy comfortable controls for
+                            your favorite games.
+                        </p>
+                        <div class="price">₱1,499</div>
+                        <a href="#contact" class="buy-btn">Buy Now</a>
+                    </div>
+                </div>
+
+
+                <div class="product">
+                    <div class="product-image">🖥️</div>
+                    <div class="product-info">
+                        <h3>Gaming Monitor</h3>
+                        <p>
+                            A sleek display for a smoother
+                            and more immersive gaming setup.
+                        </p>
+                        <div class="price">₱6,999</div>
+                        <a href="#contact" class="buy-btn">Buy Now</a>
+                    </div>
+                </div>
+
+
+                <div class="product">
+                    <div class="product-image">💾</div>
+                    <div class="product-info">
+                        <h3>Game Storage Drive</h3>
+                        <p>
+                            Extra storage for your games,
+                            files, and digital collection.
+                        </p>
+                        <div class="price">₱2,499</div>
+                        <a href="#contact" class="buy-btn">Buy Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== CATEGORIES ===== -->
+
+        <section id="categories">
+
+            <div class="section-title">
+                <h2>Categories</h2>
+                <p>Explore the Voltix collection.</p>
+            </div>
+
+            <div class="categories">
+
+                <div class="category">
+                    <div>🎮</div>
+                    <h3>Games</h3>
+                    <p>Discover exciting games and digital titles.</p>
+                </div>
+
+                <div class="category">
+                    <div>🖥️</div>
+                    <h3>Gaming Gear</h3>
+                    <p>Upgrade your setup with gaming equipment.</p>
+                </div>
+
+                <div class="category">
+                    <div>💎</div>
+                    <h3>Digital Items</h3>
+                    <p>Digital products and gaming essentials.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== ABOUT ===== -->
+
+        <section id="about">
+
+            <div class="about-box">
+
+                <h2>About Voltix</h2>
+
+                <p>
+                    Voltix is a gaming-focused online store
+                    concept created for gamers who want a simple,
+                    modern, and enjoyable shopping experience.
+                    Our goal is to bring gaming products and
+                    digital essentials together in one place.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== CONTACT ===== -->
+
+        <section id="contact">
+
+            <div class="contact">
+
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>
+                        Interested in one of our products?
+                        Get in touch with Voltix.
+                    </p>
+                </div>
+
+                <a href="mailto:pixelvault@example.com" class="btn">
+                    Contact Voltix
+                </a>
+
+                <div class="contact-info">
+                    📧 pixelvault@example.com<br>
+                    📱 +63 900 000 0000<br>
+                    📍 Philippines
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===== FOOTER ===== -->
+
+    <footer>
+        <p>
+            © 2026 <strong>Voltix</strong>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            School Project | ICT - TVL
+        </p>
+    </footer>
+
+</body>
+</html>
